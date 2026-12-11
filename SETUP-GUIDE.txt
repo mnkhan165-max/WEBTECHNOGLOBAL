@@ -1,0 +1,58 @@
+WEBTECHNO — WEBSITE + PRIVATE INQUIRY ADMIN
+============================================
+
+WHAT IS INCLUDED
+- index.html: public agency website
+- admin.html: private admin login + inquiry dashboard
+- styles.css: responsive black/gold styling and animations
+- app.js / admin.js: form + dashboard logic
+- config.js: place to add your Supabase project credentials
+- supabase-setup.sql: database table and access policies
+
+IMPORTANT
+The website design is ready, but inquiries will NOT reach the admin panel until Supabase is connected. Do not publish with empty credentials and assume the form is live.
+
+STEP 1 — CREATE A FREE SUPABASE PROJECT
+1. Open https://supabase.com/ and create/sign in to an account.
+2. Create a new project. Save the database password somewhere private.
+3. Open Project Settings > API (or Data API / API Keys depending on dashboard).
+4. Copy the Project URL and the anon/public key. Never copy a service_role or secret key into this website.
+
+STEP 2 — CREATE THE INQUIRIES TABLE
+1. In Supabase open SQL Editor > New query.
+2. Open supabase-setup.sql from this project, copy all its contents and paste into SQL Editor.
+3. Click Run. This creates the inquiries table and security policies.
+4. The allowed admin email in the SQL is webtechnoglobal@gmail.com. If you use another email, replace that email in all 3 admin policies before running the SQL.
+
+STEP 3 — CREATE YOUR ADMIN LOGIN
+1. In Supabase open Authentication > Users.
+2. Add user / Create new user.
+3. Use webtechnoglobal@gmail.com and set a strong unique password.
+4. Confirm the user if Supabase asks. Keep the password private.
+5. Do not create public admin sign-up on the website.
+
+STEP 4 — CONNECT THE WEBSITE
+1. Open config.js.
+2. Paste your Project URL into SUPABASE_URL and anon/public key into SUPABASE_ANON_KEY.
+3. Keep ADMIN_EMAIL as webtechnoglobal@gmail.com.
+4. Save all files.
+
+STEP 5 — TEST BEFORE SHARING
+1. Open index.html using a local server or deploy the files to GitHub Pages / Cloudflare Pages.
+2. Submit a test enquiry using an email/phone you control.
+3. Open /admin.html, sign in with the admin email and password.
+4. Confirm the enquiry appears. Change status and test delete.
+5. Delete your test enquiry.
+
+SECURITY NOTES
+- Never put the Supabase service_role/secret key in config.js or any browser file.
+- Admin data access is restricted by database Row Level Security and the authorized email.
+- The public form is open to submissions; before a high-traffic launch, add CAPTCHA/anti-spam and rate limiting (for example through a server-side function).
+- Keep your admin password private and enable available account security protections.
+- No website can be guaranteed 100% hack-proof.
+
+FREE HOSTING
+You can deploy these static files on GitHub Pages or Cloudflare Pages. The Supabase free tier has limits and terms that may change. Check current limits before launch.
+
+CONTACT EMAIL SHOWN ON THE SITE
+webtechnoglobal@gmail.com
